@@ -44,12 +44,14 @@ namespace SoaringFlows.Core.Extractors
             if (string.IsNullOrEmpty(_inputPath))
                 throw new ArgumentException($"Empty input file path provided!");
 
-            var streamReader = File.OpenText(_inputPath);
             var lines = new List<string>();
             var outputLines = new List<List<string>>();
-            
-            while (!streamReader.EndOfStream)
-                lines.Add(streamReader.ReadLine());
+
+            using (var streamReader = File.OpenText(_inputPath))
+            {
+                while (!streamReader.EndOfStream)
+                    lines.Add(streamReader.ReadLine());
+            }
             
             lines.ForEach(x => 
                 outputLines.Add(x.Split(_separator).ToList()));
